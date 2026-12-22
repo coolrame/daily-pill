@@ -23,10 +23,29 @@ class PillWidgetProvider : AppWidgetProvider() {
                     runAsync { syncAndRender(ctx, ACTION_STATUS, gen) }
                 }
             }
-            ACTION_TAKE, ACTION_UNDO -> {
-                val action = if (intent.action == ACTION_TAKE) "take" else "undo"
+            ACTION_TAKE -> {
+                undoArmedUntil = 0L
                 val gen = generation.incrementAndGet()
-                runAsync { handleMutation(ctx, action, gen) }
+                runAsync { handleMutation(ctx, "take", gen) }
+            }
+            ACTION_UNDO -> {
+                val now = System.currentTimeMillis()
+                if (now > undoArmedUntil) {
+                    // 실수 방지: 첫 탭은 안내만 표시, 1.5초 안에 한 번 더 누르면 실제 취소!
+                    undoArmedUntil = now + UNDO_DOUBLE_TAP_WINDOW_MS
+                    updateAll(ctx)
+                    val armedToken = undoArmedUntil
+                    mainHandler.postDelayed({
+                        if (undoArmedUntil == armedToken) {
+                            undoArmedUntil = 0L
+                            updateAll(ctx)
+                        }
+                    }, UNDO_DOUBLE_TAP_WINDOW_MS + 80L)
+                } else {
+                    undoArmedUntil = 0L
+                    val gen = generation.incrementAndGet()
+                    runAsync { handleMutation(ctx, "undo", gen) }
+                }
             }
             ACTION_REFRESH -> {
                 val gen = generation.get()
@@ -107,9 +126,12 @@ class PillWidgetProvider : AppWidgetProvider() {
         const val ACTION_UNDO = "io.github.coolrame.dailypill.ACTION_UNDO"
         const val ACTION_REFRESH = "io.github.coolrame.dailypill.ACTION_REFRESH"
         private const val ACTION_STATUS = "status"
+        private const val UNDO_DOUBLE_TAP_WINDOW_MS = 1500L
 
         private val executor = Executors.newSingleThreadExecutor()
+        private val mainHandler = Handler(Looper.getMainLooper())
         private val generation = AtomicLong(0L)
+        @Volatile private var undoArmedUntil = 0L
 
         fun updateAll(context: Context) {
             val ctx = context.applicationContext
@@ -117,7 +139,8 @@ class PillWidgetProvider : AppWidgetProvider() {
             val ids = manager.getAppWidgetIds(ComponentName(ctx, PillWidgetProvider::class.java))
             if (ids.isEmpty()) return
             val prefs = PillPrefs(ctx)
-            val views = PillViews.build(ctx, prefs.loadToday(), prefs.token.isNotBlank())
+            val armed = System.currentTimeMillis() <= undoArmedUntil
+            val views = PillViews.build(ctx, prefs.loadToday(), prefs.token.isNotBlank(), armed)
             for (id in ids) manager.updateAppWidget(id, views)
         }
     }

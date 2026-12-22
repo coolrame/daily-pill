@@ -8,7 +8,12 @@ import android.widget.RemoteViews
 
 object PillViews {
 
-    fun build(context: Context, status: PillStatus?, hasToken: Boolean): RemoteViews {
+    fun build(
+        context: Context,
+        status: PillStatus?,
+        hasToken: Boolean,
+        undoArmed: Boolean = false
+    ): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_pill)
 
         if (!hasToken) {
@@ -31,7 +36,10 @@ object PillViews {
             views.setTextViewText(R.id.widgetTime, status.displayTime)
             views.setViewVisibility(R.id.widgetTime, View.VISIBLE)
             views.setViewVisibility(R.id.widgetSubtitle, View.GONE)
-            if (status.streak > 0) {
+            if (undoArmed) {
+                views.setTextViewText(R.id.widgetStreak, "한 번 더 톡 → 취소")
+                views.setViewVisibility(R.id.widgetStreak, View.VISIBLE)
+            } else if (status.streak > 0) {
                 views.setTextViewText(
                     R.id.widgetStreak,
                     context.getString(R.string.widget_streak, status.streak)

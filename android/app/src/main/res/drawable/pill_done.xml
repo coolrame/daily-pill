@@ -1,69 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="240dp"
-    android:height="240dp"
-    android:viewportWidth="240"
-    android:viewportHeight="240">
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
 
-    <!-- soft shadow -->
+    <!-- 부드러운 바닥 그림자 -->
     <path
-        android:pathData="M120,130 m-92,0 a92,92 0 1 0 184,0 a92,92 0 1 0 -184,0"
-        android:fillColor="#260E5A3E" />
+        android:fillColor="#26000000"
+        android:pathData="M24,79 A24,5 0 1,0 72,79 A24,5 0 1,0 24,79 Z" />
 
-    <!-- emerald medallion -->
+    <!-- 외곽 은은한 글로우 링 -->
     <path
-        android:pathData="M120,120 m-92,0 a92,92 0 1 0 184,0 a92,92 0 1 0 -184,0">
+        android:fillColor="#1F32D196"
+        android:pathData="M48,14 A32,32 0 1,0 48,78 A32,32 0 1,0 48,14 Z" />
+
+    <!-- 미니멀 에메랄드 글래스 오브 -->
+    <path android:pathData="M48,18 A28,28 0 1,0 48,74 A28,28 0 1,0 48,18 Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:centerColor="#2FC08D"
-                android:centerX="88"
-                android:centerY="82"
-                android:endColor="#0E704E"
-                android:gradientRadius="150"
-                android:startColor="#9BF4CC"
-                android:type="radial" />
+                android:centerX="38"
+                android:centerY="32"
+                android:gradientRadius="42"
+                android:type="radial">
+                <item android:color="#FF6CF0BE" android:offset="0.0" />
+                <item android:color="#FF1EAE7D" android:offset="0.58" />
+                <item android:color="#FF0D6B4B" android:offset="1.0" />
+            </gradient>
         </aapt:attr>
     </path>
 
-    <!-- inner rim highlight -->
+    <!-- 얇은 글래스 림 -->
     <path
-        android:pathData="M120,120 m-86,0 a86,86 0 1 0 172,0 a86,86 0 1 0 -172,0"
-        android:fillColor="#00000000"
-        android:strokeColor="#33FFFFFF"
-        android:strokeWidth="4" />
+        android:pathData="M48,18 A28,28 0 1,0 48,74 A28,28 0 1,0 48,18 Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#40FFFFFF" />
 
-    <!-- glossy arc -->
+    <!-- 상단 소프트 광택 -->
     <path
-        android:pathData="M46,120 A74,74 0 0 1 120,46"
-        android:fillColor="#00000000"
-        android:strokeColor="#66FFFFFF"
+        android:fillColor="#40FFFFFF"
+        android:pathData="M31,29 C38,22 50,21 56,25 C50,27 38,31 31,36 C29,34 29,31 31,29 Z" />
+
+    <!-- 깔끔한 체크마크 -->
+    <path
+        android:pathData="M35.5,47 L44,55.5 L61.5,38"
+        android:strokeWidth="5.8"
+        android:strokeColor="#FFFFFFFF"
         android:strokeLineCap="round"
-        android:strokeWidth="10" />
-
-    <!-- check shadow -->
-    <path
-        android:pathData="M78,126 L110,158 L170,90"
-        android:fillColor="#00000000"
-        android:strokeColor="#26000000"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="22" />
-
-    <!-- bold checkmark -->
-    <path
-        android:pathData="M74,122 L108,156 L168,88"
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:strokeWidth="22" />
-
-    <!-- sparkle -->
-    <path
-        android:pathData="M190,42 L195,53 L206,58 L195,63 L190,74 L185,63 L174,58 L185,53 Z"
-        android:fillColor="#CCFFFFFF" />
-    <path
-        android:pathData="M188,178 m-4,0 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0"
-        android:fillColor="#80FFFFFF" />
+        android:strokeLineJoin="round" />
 </vector>

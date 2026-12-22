@@ -14,8 +14,8 @@
     <color name="input_stroke">#1F111916</color>
     <color name="button_secondary">#E4E9E7</color>
 
-    <color name="widget_bg">#F3F5F4</color>
-    <color name="widget_stroke">#12111916</color>
+    <color name="widget_bg">#B3F4F6F5</color>
+    <color name="widget_stroke">#4DFFFFFF</color>
     <color name="widget_ink">#111916</color>
     <color name="widget_sub">#66736E</color>
     <color name="widget_accent">#149E6F</color>

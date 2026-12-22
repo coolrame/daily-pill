@@ -1,96 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="240dp"
-    android:height="140dp"
-    android:viewportWidth="240"
-    android:viewportHeight="140">
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
 
+    <!-- 부드러운 바닥 그림자 -->
+    <path
+        android:fillColor="#26000000"
+        android:pathData="M24,78 A24,5.5 0 1,0 72,78 A24,5.5 0 1,0 24,78 Z" />
+
+    <!-- 회전된 미니멀 3D 캡슐 (-32도) -->
     <group
-        android:pivotX="120"
-        android:pivotY="70"
-        android:rotation="-18">
+        android:pivotX="48"
+        android:pivotY="46"
+        android:rotation="-32">
 
-        <!-- soft drop shadow -->
-        <path
-            android:pathData="M60,36 H180 A40,40 0 0 1 180,116 H60 A40,40 0 0 1 60,36 Z"
-            android:fillColor="#1F000000" />
-
-        <!-- left coral half -->
-        <path android:pathData="M60,30 H120 V110 H60 A40,40 0 0 1 60,30 Z">
+        <!-- 왼쪽 반: 소프트 프로스트 민트-화이트 -->
+        <path android:pathData="M48,26 L30,26 A20,20 0 0,0 30,66 L48,66 Z">
             <aapt:attr name="android:fillColor">
                 <gradient
-                    android:endColor="#D44230"
-                    android:endX="122"
-                    android:endY="112"
-                    android:startColor="#FFB3A2"
-                    android:startX="24"
-                    android:startY="28"
-                    android:type="linear" />
+                    android:endX="48"
+                    android:endY="66"
+                    android:startX="18"
+                    android:startY="26"
+                    android:type="linear">
+                    <item android:color="#FFFFFFFF" android:offset="0.0" />
+                    <item android:color="#FFE6EEEA" android:offset="0.65" />
+                    <item android:color="#FFC2CEC8" android:offset="1.0" />
+                </gradient>
             </aapt:attr>
         </path>
 
-        <!-- right cream half -->
-        <path android:pathData="M120,30 H180 A40,40 0 0 1 180,110 H120 Z">
+        <!-- 오른쪽 반: 모던 딥 에메랄드 글래스 -->
+        <path android:pathData="M48,26 L66,26 A20,20 0 0,1 66,66 L48,66 Z">
             <aapt:attr name="android:fillColor">
                 <gradient
-                    android:endColor="#D9D0C0"
-                    android:endX="222"
-                    android:endY="112"
-                    android:startColor="#FFFFFF"
-                    android:startX="120"
-                    android:startY="28"
-                    android:type="linear" />
+                    android:endX="82"
+                    android:endY="66"
+                    android:startX="48"
+                    android:startY="26"
+                    android:type="linear">
+                    <item android:color="#FF63E6B4" android:offset="0.0" />
+                    <item android:color="#FF1EAE7D" android:offset="0.55" />
+                    <item android:color="#FF0E6E4E" android:offset="1.0" />
+                </gradient>
             </aapt:attr>
         </path>
 
-        <!-- center seam -->
+        <!-- 미세한 중앙 림 라인 -->
         <path
-            android:pathData="M117.5,30 H122.5 V110 H117.5 Z"
-            android:fillColor="#18000000" />
+            android:fillColor="#26FFFFFF"
+            android:pathData="M47.4,26 L48.6,26 L48.6,66 L47.4,66 Z" />
 
-        <!-- glossy top highlight -->
+        <!-- 상단 유리 광택 -->
         <path
-            android:pathData="M46,48 A12,12 0 0 1 58,36 H172 A12,12 0 0 1 184,48 A12,12 0 0 1 172,60 H58 A12,12 0 0 1 46,48 Z"
-            android:fillColor="#59FFFFFF" />
+            android:fillColor="#6BFFFFFF"
+            android:pathData="M24,33 C30,29 66,29 72,33 C66,37 30,37 24,33 Z" />
 
-        <!-- blush -->
+        <!-- 하단 반사광 -->
         <path
-            android:pathData="M72,88 m-8.5,0 a8.5,8.5 0 1 0 17,0 a8.5,8.5 0 1 0 -17,0"
-            android:fillColor="#59FFE0D6" />
-        <path
-            android:pathData="M168,88 m-8.5,0 a8.5,8.5 0 1 0 17,0 a8.5,8.5 0 1 0 -17,0"
-            android:fillColor="#66FF9B8A" />
+            android:fillColor="#24FFFFFF"
+            android:pathData="M27,60 C34,63 62,63 69,60 C62,61.8 34,61.8 27,60 Z" />
 
-        <!-- cute eyes -->
+        <!-- 얇은 유리 테두리 -->
         <path
-            android:pathData="M97,71 m-6.5,0 a6.5,8.5 0 1 0 13,0 a6.5,8.5 0 1 0 -13,0"
-            android:fillColor="#2B1F1D" />
-        <path
-            android:pathData="M143,71 m-6.5,0 a6.5,8.5 0 1 0 13,0 a6.5,8.5 0 1 0 -13,0"
-            android:fillColor="#2B1F1D" />
-
-        <!-- eye sparkles -->
-        <path
-            android:pathData="M94.5,68 m-2,0 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0"
-            android:fillColor="#F2FFFFFF" />
-        <path
-            android:pathData="M140.5,68 m-2,0 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0"
-            android:fillColor="#F2FFFFFF" />
-
-        <!-- tiny smile -->
-        <path
-            android:pathData="M111,85 Q120,92 129,85"
-            android:fillColor="#00000000"
-            android:strokeColor="#662B1F1D"
-            android:strokeLineCap="round"
-            android:strokeWidth="3.5" />
-
-        <!-- subtle outline -->
-        <path
-            android:pathData="M60,30 H180 A40,40 0 0 1 180,110 H60 A40,40 0 0 1 60,30 Z"
-            android:fillColor="#00000000"
-            android:strokeColor="#14000000"
-            android:strokeWidth="2.5" />
+            android:pathData="M30,26 L66,26 A20,20 0 0,1 66,66 L30,66 A20,20 0 0,1 30,26 Z"
+            android:strokeWidth="1.2"
+            android:strokeColor="#38FFFFFF" />
     </group>
 </vector>
