@@ -1,0 +1,19 @@
+{
+  "name": "오늘의 영양제",
+  "short_name": "영양제",
+  "description": "하루 한 번 3D 영양제 복용 체크 & 멀티 디바이스 동기화",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F5F4",
+  "theme_color": "#F3F5F4",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
