@@ -6,16 +6,13 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- 은은한 에메랄드 글로우 -->
-    <path
-        android:fillColor="#1A32D196"
-        android:pathData="M54,22 A32,32 0 1,0 54,86 A32,32 0 1,0 54,22 Z" />
-
-    <!-- 회전된 미니멀 3D 캡슐 (-32도, adaptive safe zone 내부) -->
+    <!-- 회전된 미니멀 3D 캡슐 (-32도, 넉넉한 여백으로 스쿼클 안에 안정감 있게 배치) -->
     <group
         android:pivotX="54"
         android:pivotY="54"
-        android:rotation="-32">
+        android:rotation="-32"
+        android:scaleX="0.78"
+        android:scaleY="0.78">
 
         <!-- 왼쪽 반: 프로스트 화이트 -->
         <path android:pathData="M54,39 L40,39 A15,15 0 0,0 40,69 L54,69 Z">

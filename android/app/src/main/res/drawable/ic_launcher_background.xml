@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 전체 108x108에 끊김 없이 채워지는 딥 에메랄드-차콜 그라데이션 -->
+    <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="48"
+                android:gradientRadius="78"
+                android:type="radial">
+                <item android:color="#FF152922" android:offset="0.0" />
+                <item android:color="#FF0F1815" android:offset="0.65" />
+                <item android:color="#FF0A0F0D" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
