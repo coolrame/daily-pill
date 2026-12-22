@@ -27,7 +27,7 @@
 ## 설치 & 사용
 
 ### 1. 안드로이드 위젯 앱 (APK)
-1. 이 저장소 **Releases**에서 최신 `daily-pill-widget-1.4-debug.apk` 내려받기
+1. [daily-pill-widget-1.4-debug.apk 바로 내려받기](https://raw.githubusercontent.com/coolrame/daily-pill/main/release/daily-pill-widget-1.4-debug.apk) *(저장소 `release/` 폴더에 보관)*
 2. 폰에서 설치 (*직접 빌드한 앱이므로 최초 1회 '출처를 알 수 없는 앱 허용' 필요*)
 3. 앱 실행 후 **토큰** 입력 → **저장** (API 주소는 기본값 유지 또는 본인 주소 입력)
 4. 홈 화면 빈 곳 길게 누르기 → **위젯 → 오늘의 영양제 (2×2)** 배치
