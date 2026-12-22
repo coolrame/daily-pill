@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">오늘의 영양제</string>
+
+    <!-- 위젯 -->
+    <string name="widget_name">오늘의 영양제 (2×2)</string>
+    <string name="widget_description">홈 화면에서 한 번에 복용 기록</string>
+    <string name="widget_title">오늘의 영양제</string>
+    <string name="widget_title_done">오늘 영양제 완료!</string>
+    <string name="widget_subtitle">톡 눌러서 기록</string>
+    <string name="widget_need_token">앱을 열어 토큰 입력</string>
+    <string name="widget_streak">%1$d일 연속</string>
+    <string name="widget_refresh">새로고침</string>
+    <string name="widget_undo">되돌리기</string>
+
+    <!-- 메인 화면 -->
+    <string name="status_not_taken">아직 안 먹었어요</string>
+    <string name="status_taken">%1$s 복용 완료</string>
+    <string name="today_hint">톡 눌러서 복용 기록하기</string>
+    <string name="hint_need_token">아래 연결 설정에서 토큰을 입력해 주세요</string>
+    <string name="btn_take">먹음 기록</string>
+    <string name="btn_undo">되돌리기</string>
+    <string name="btn_refresh">새로고침</string>
+    <string name="btn_save">저장</string>
+    <string name="settings_title">연결 설정</string>
+    <string name="label_token">토큰</string>
+    <string name="hint_token">토큰 입력</string>
+    <string name="label_base_url">API 주소</string>
+    <string name="hint_base_url">https://script.google.com/…/exec</string>
+    <string name="saved_ok">저장됐어요</string>
+    <string name="saved_need_token">토큰을 입력해 주세요</string>
+    <string name="saving">저장하는 중…</string>
+    <string name="loading">불러오는 중…</string>
+    <string name="offline">오프라인 상태예요 — 마지막 기록을 보여드려요</string>
+    <string name="save_failed">저장 실패 — 이전 상태로 되돌렸어요</string>
+    <string name="need_token">먼저 아래에 토큰을 입력해 주세요</string>
+    <string name="streak_sub">%1$d일 연속</string>
+    <string name="guide_widget">홈 화면 빈 곳 길게 누르기 → 위젯 → 오늘의 영양제 (2×2)</string>
+</resources>

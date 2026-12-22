@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bg">#F3F5F4</color>
+    <color name="ink">#111916</color>
+    <color name="ink_soft">#66736E</color>
+    <color name="ink_muted">#98A39E</color>
+    <color name="accent">#149E6F</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="error">#D94835</color>
+
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#14111916</color>
+    <color name="input_bg">#F7F9F8</color>
+    <color name="input_stroke">#1F111916</color>
+    <color name="button_secondary">#E4E9E7</color>
+
+    <color name="widget_bg">#F3F5F4</color>
+    <color name="widget_stroke">#12111916</color>
+    <color name="widget_ink">#111916</color>
+    <color name="widget_sub">#66736E</color>
+    <color name="widget_accent">#149E6F</color>
+
+    <color name="ic_launcher_bg">#F3F5F4</color>
+</resources>

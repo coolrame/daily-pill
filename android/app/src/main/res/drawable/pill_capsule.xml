@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="240dp"
+    android:height="140dp"
+    android:viewportWidth="240"
+    android:viewportHeight="140">
+
+    <group
+        android:pivotX="120"
+        android:pivotY="70"
+        android:rotation="-18">
+
+        <!-- soft drop shadow -->
+        <path
+            android:pathData="M60,36 H180 A40,40 0 0 1 180,116 H60 A40,40 0 0 1 60,36 Z"
+            android:fillColor="#1F000000" />
+
+        <!-- left coral half -->
+        <path android:pathData="M60,30 H120 V110 H60 A40,40 0 0 1 60,30 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endColor="#D44230"
+                    android:endX="122"
+                    android:endY="112"
+                    android:startColor="#FFB3A2"
+                    android:startX="24"
+                    android:startY="28"
+                    android:type="linear" />
+            </aapt:attr>
+        </path>
+
+        <!-- right cream half -->
+        <path android:pathData="M120,30 H180 A40,40 0 0 1 180,110 H120 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endColor="#D9D0C0"
+                    android:endX="222"
+                    android:endY="112"
+                    android:startColor="#FFFFFF"
+                    android:startX="120"
+                    android:startY="28"
+                    android:type="linear" />
+            </aapt:attr>
+        </path>
+
+        <!-- center seam -->
+        <path
+            android:pathData="M117.5,30 H122.5 V110 H117.5 Z"
+            android:fillColor="#18000000" />
+
+        <!-- glossy top highlight -->
+        <path
+            android:pathData="M46,48 A12,12 0 0 1 58,36 H172 A12,12 0 0 1 184,48 A12,12 0 0 1 172,60 H58 A12,12 0 0 1 46,48 Z"
+            android:fillColor="#59FFFFFF" />
+
+        <!-- blush -->
+        <path
+            android:pathData="M72,88 m-8.5,0 a8.5,8.5 0 1 0 17,0 a8.5,8.5 0 1 0 -17,0"
+            android:fillColor="#59FFE0D6" />
+        <path
+            android:pathData="M168,88 m-8.5,0 a8.5,8.5 0 1 0 17,0 a8.5,8.5 0 1 0 -17,0"
+            android:fillColor="#66FF9B8A" />
+
+        <!-- cute eyes -->
+        <path
+            android:pathData="M97,71 m-6.5,0 a6.5,8.5 0 1 0 13,0 a6.5,8.5 0 1 0 -13,0"
+            android:fillColor="#2B1F1D" />
+        <path
+            android:pathData="M143,71 m-6.5,0 a6.5,8.5 0 1 0 13,0 a6.5,8.5 0 1 0 -13,0"
+            android:fillColor="#2B1F1D" />
+
+        <!-- eye sparkles -->
+        <path
+            android:pathData="M94.5,68 m-2,0 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0"
+            android:fillColor="#F2FFFFFF" />
+        <path
+            android:pathData="M140.5,68 m-2,0 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0"
+            android:fillColor="#F2FFFFFF" />
+
+        <!-- tiny smile -->
+        <path
+            android:pathData="M111,85 Q120,92 129,85"
+            android:fillColor="#00000000"
+            android:strokeColor="#662B1F1D"
+            android:strokeLineCap="round"
+            android:strokeWidth="3.5" />
+
+        <!-- subtle outline -->
+        <path
+            android:pathData="M60,30 H180 A40,40 0 0 1 180,110 H60 A40,40 0 0 1 60,30 Z"
+            android:fillColor="#00000000"
+            android:strokeColor="#14000000"
+            android:strokeWidth="2.5" />
+    </group>
+</vector>
