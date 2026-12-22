@@ -50,10 +50,10 @@ object PillViews {
                 R.id.btnUndo,
                 broadcastIntent(context, PillWidgetProvider.ACTION_UNDO, 3)
             )
-            // 이미 완료 상태에서 카드를 눌렀을 때는 기록을 다시 보내지 않고 새로고침만 한다.
+            // 완료 상태에서 카드/메달리온을 눌러도 바로 토글(취소)되어 위젯이 직관적으로 반응한다.
             views.setOnClickPendingIntent(
                 R.id.widgetRoot,
-                broadcastIntent(context, PillWidgetProvider.ACTION_REFRESH, 4)
+                broadcastIntent(context, PillWidgetProvider.ACTION_UNDO, 4)
             )
         } else {
             views.setImageViewResource(R.id.widgetImage, R.drawable.pill_capsule)

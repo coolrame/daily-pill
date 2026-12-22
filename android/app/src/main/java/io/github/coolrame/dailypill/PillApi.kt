@@ -8,15 +8,31 @@ import java.net.URLEncoder
 
 object PillApi {
 
-    private const val MAX_REDIRECTS = 5
-    private const val TIMEOUT_MS = 15000
+    private const val MAX_REDIRECTS = 6
+    private const val TIMEOUT_MS = 20000
 
     /**
      * Apps Script Web App은 302로 script.googleusercontent.com으로 리다이렉트되므로
-     * HttpURLConnection의 자동 리다이렉트에 맡기지 않고 직접 최대 5홉까지 따라간다.
+     * 수동 추적 + 일시적 타임아웃 시 1회 자동 재시도.
      */
     @Throws(IOException::class)
     fun call(baseUrl: String, token: String, action: String): PillStatus {
+        var lastError: IOException? = null
+        for (attempt in 0..1) {
+            try {
+                return callOnce(baseUrl, token, action)
+            } catch (e: IOException) {
+                lastError = e
+                if (attempt == 0) {
+                    try { Thread.sleep(600) } catch (_: InterruptedException) {}
+                }
+            }
+        }
+        throw lastError ?: IOException("네트워크 오류")
+    }
+
+    @Throws(IOException::class)
+    private fun callOnce(baseUrl: String, token: String, action: String): PillStatus {
         val separator = if (baseUrl.contains("?")) "&" else "?"
         val encodedToken = URLEncoder.encode(token, "UTF-8")
         var url = URL(

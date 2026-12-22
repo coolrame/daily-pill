@@ -5,7 +5,11 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Handler
+import android.os.Looper
+import android.widget.Toast
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicLong
 
 class PillWidgetProvider : AppWidgetProvider() {
 
@@ -13,17 +17,21 @@ class PillWidgetProvider : AppWidgetProvider() {
         val ctx = context.applicationContext
         when (intent.action) {
             AppWidgetManager.ACTION_APPWIDGET_UPDATE -> {
-                // 캐시된 상태로 즉시 그리고(자정이 지났으면 자동으로 "아직 안 먹음"), 서버와 동기화한다.
                 updateAll(ctx)
                 if (PillPrefs(ctx).token.isNotBlank()) {
-                    runAsync { syncAndRender(ctx, ACTION_STATUS) }
+                    val gen = generation.get()
+                    runAsync { syncAndRender(ctx, ACTION_STATUS, gen) }
                 }
             }
             ACTION_TAKE, ACTION_UNDO -> {
                 val action = if (intent.action == ACTION_TAKE) "take" else "undo"
-                runAsync { handleMutation(ctx, action) }
+                val gen = generation.incrementAndGet()
+                runAsync { handleMutation(ctx, action, gen) }
             }
-            ACTION_REFRESH -> runAsync { syncAndRender(ctx, ACTION_STATUS) }
+            ACTION_REFRESH -> {
+                val gen = generation.get()
+                runAsync { syncAndRender(ctx, ACTION_STATUS, gen) }
+            }
             Intent.ACTION_DATE_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
             Intent.ACTION_TIME_CHANGED,
@@ -39,14 +47,13 @@ class PillWidgetProvider : AppWidgetProvider() {
             try {
                 block()
             } catch (_: Throwable) {
-                // 실패해도 캐시된 상태를 그대로 보여준다.
             } finally {
                 pending.finish()
             }
         }
     }
 
-    private fun handleMutation(ctx: Context, action: String) {
+    private fun handleMutation(ctx: Context, action: String, gen: Long) {
         val prefs = PillPrefs(ctx)
         val token = prefs.token
         if (token.isBlank()) {
@@ -60,14 +67,23 @@ class PillWidgetProvider : AppWidgetProvider() {
         updateAll(ctx)
         try {
             val fresh = PillApi.call(prefs.baseUrl, token, action)
-            prefs.save(fresh)
-        } catch (_: Exception) {
-            prefs.save(prev)
+            if (generation.get() == gen) {
+                prefs.save(fresh)
+                updateAll(ctx)
+            }
+        } catch (e: Exception) {
+            if (generation.get() == gen) {
+                val msg = e.message ?: "네트워크 오류"
+                Handler(Looper.getMainLooper()).post {
+                    Toast.makeText(ctx, "시트 동기화 실패: $msg", Toast.LENGTH_SHORT).show()
+                }
+                // 일시적 오류라면 사용자가 방금 누른 화면 상태를 억지로 되돌리지 않고 유지한다.
+                updateAll(ctx)
+            }
         }
-        updateAll(ctx)
     }
 
-    private fun syncAndRender(ctx: Context, action: String) {
+    private fun syncAndRender(ctx: Context, action: String, gen: Long) {
         val prefs = PillPrefs(ctx)
         val token = prefs.token
         if (token.isBlank()) {
@@ -76,11 +92,14 @@ class PillWidgetProvider : AppWidgetProvider() {
         }
         try {
             val fresh = PillApi.call(prefs.baseUrl, token, action)
-            prefs.save(fresh)
+            // 그 사이에 사용자가 더 최신 take/undo를 눌렀다면 오래된 status로 덮어쓰지 않는다!
+            if (generation.get() == gen) {
+                prefs.save(fresh)
+                updateAll(ctx)
+            }
         } catch (_: Exception) {
-            // 오프라인이면 캐시 유지
+            updateAll(ctx)
         }
-        updateAll(ctx)
     }
 
     companion object {
@@ -90,6 +109,7 @@ class PillWidgetProvider : AppWidgetProvider() {
         private const val ACTION_STATUS = "status"
 
         private val executor = Executors.newSingleThreadExecutor()
+        private val generation = AtomicLong(0L)
 
         fun updateAll(context: Context) {
             val ctx = context.applicationContext
